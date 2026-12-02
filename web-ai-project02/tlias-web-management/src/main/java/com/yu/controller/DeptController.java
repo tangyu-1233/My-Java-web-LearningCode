@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/*
+* 部门管理Controller
+* */
 @Slf4j //日志
 @RequestMapping("/depts")
 @RestController
