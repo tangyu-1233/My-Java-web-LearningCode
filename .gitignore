@@ -1,0 +1,10 @@
+# 忽略所有 IDEA 配置
+.idea/
+*.iml
+
+# 忽略所有编译生成的 target 文件夹
+target/
+out/
+
+# 忽略 Maven 等的依赖包
+.mvn/wrapper/maven-wrapper.jar
