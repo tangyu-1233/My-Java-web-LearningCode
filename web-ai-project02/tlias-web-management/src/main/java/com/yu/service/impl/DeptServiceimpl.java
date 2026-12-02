@@ -38,5 +38,13 @@ public class DeptServiceimpl implements DeptService {
         return deptMapper.getById(id);
     }
 
+    @Override
+    public void update(Dept dept) {
+        //1.补全基础属性
+        dept.setUpdateTime(LocalDateTime.now());
+        //调用Mapper层的update方法
+        deptMapper.update(dept);
+    }
+
 
 }
