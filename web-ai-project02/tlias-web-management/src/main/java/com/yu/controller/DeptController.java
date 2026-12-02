@@ -45,4 +45,14 @@ public class DeptController {
         deptService.add(dept);
         return Result.success();
     }
+
+    /*
+    * 根据id查询某个部门数据
+    * */
+    @GetMapping("/depts/{id}")
+    public Result getInfo(@PathVariable Integer id){
+        System.out.println("根据id查询部门：" +  id);
+        Dept dept = deptService.getById(id);
+        return Result.success(dept);
+    }
 }

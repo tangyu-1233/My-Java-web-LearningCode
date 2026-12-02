@@ -33,5 +33,10 @@ public class DeptServiceimpl implements DeptService {
         deptMapper.add(dept);
     }
 
+    @Override
+    public Dept getById(Integer id) {
+        return deptMapper.getById(id);
+    }
+
 
 }
