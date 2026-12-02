@@ -1,10 +1,26 @@
-# 忽略所有 IDEA 配置
+# ===== IDE 配置 =====
 .idea/
 *.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
 
-# 忽略所有编译生成的 target 文件夹
+# ===== Maven 编译产物 =====
 target/
 out/
+build/
 
-# 忽略 Maven 等的依赖包
+# ===== Maven 依赖包（本地生成，不传） =====
 .mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties.tmp
+
+# ===== 前端依赖与打包产物 =====
+node_modules/
+dist/
+*.map
+
+# ===== 第三方 JS 库（精确路径忽略，不误伤 src 下自己的代码） =====
+# 注意：以下只忽略特定的第三方库文件，你自己手写的业务 JS 不受影响
+**/src/main/resources/static/js/vue.esm-browser.js
+**/src/main/resources/static/js/axios.min.js
