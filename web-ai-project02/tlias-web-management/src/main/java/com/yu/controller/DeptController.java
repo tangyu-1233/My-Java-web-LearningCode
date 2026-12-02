@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@RequestMapping("/depts")
 @RestController
 public class DeptController {
 
@@ -19,7 +20,7 @@ public class DeptController {
     /*
      * 查询全部部门数据
      * */
-    @GetMapping("/depts")
+    @GetMapping
     public Result list() {
         System.out.println("查询全部部门数据");
         List<Dept> deptList = deptService.findAll();
@@ -29,7 +30,7 @@ public class DeptController {
     /*
      * 根据id删除某个部门数据
      * */
-    @DeleteMapping("/depts")
+    @DeleteMapping
     public Result delete(Integer id) {
         System.out.println("根据id删除部门：" + id);
         deptService.deleteById(id);
@@ -39,7 +40,7 @@ public class DeptController {
     /*
      * 添加部门数据
      * */
-    @PostMapping("/depts")
+    @PostMapping
     public Result add(@RequestBody Dept dept) {
         System.out.println("添加部门：" + dept);
         deptService.add(dept);
@@ -49,7 +50,7 @@ public class DeptController {
     /*
      * 根据id查询某个部门数据
      * */
-    @GetMapping("/depts/{id}")
+    @GetMapping("/{id}")
     public Result getInfo(@PathVariable Integer id) {
         System.out.println("根据id查询部门：" + id);
         Dept dept = deptService.getById(id);
@@ -59,7 +60,7 @@ public class DeptController {
     /*
      * 修改部门数据
      * */
-    @PutMapping("/depts")
+    @PutMapping
     public Result update(@RequestBody Dept dept) {
         System.out.println("修改部门：" + dept);
         deptService.update(dept);
