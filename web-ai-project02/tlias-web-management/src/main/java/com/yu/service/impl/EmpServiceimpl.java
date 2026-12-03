@@ -9,6 +9,7 @@ import com.yu.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -18,7 +19,7 @@ public class EmpServiceimpl implements EmpService {
     private EmpMapper empMapper;
 
     @Override
-    public PageResult<Emp> page(Integer page, Integer pageSize) {
+    public PageResult<Emp> page(Integer page, Integer pageSize, String name, Integer gender, LocalDate begin, LocalDate end) {
        /* 1.调用Mapper接口，查询总记录数
         Long count = empMapper.count();
         //2.调用Mapper接口，查询当前页数据
@@ -33,7 +34,7 @@ public class EmpServiceimpl implements EmpService {
         PageHelper.startPage(page, pageSize);
 
         //2. 执行查询
-        List<Emp> empList = empMapper.list();
+        List<Emp> empList = empMapper.list(name, gender, begin, end);
         Page<Emp> p = (Page<Emp>) empList;
 
         //3. 封装结果
