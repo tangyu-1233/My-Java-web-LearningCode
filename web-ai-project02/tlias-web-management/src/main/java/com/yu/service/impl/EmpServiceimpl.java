@@ -2,22 +2,29 @@ package com.yu.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.yu.mapper.EmpExprMapper;
 import com.yu.mapper.EmpMapper;
 import com.yu.pojo.Emp;
+import com.yu.pojo.EmpExpr;
 import com.yu.pojo.EmpQueryParam;
 import com.yu.pojo.PageResult;
 import com.yu.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class EmpServiceimpl implements EmpService {
 
     @Autowired
     private EmpMapper empMapper;
+    @Autowired
+    private EmpExprMapper empExprMapper;
 
     @Override
     public PageResult<Emp> page(EmpQueryParam empQueryParam) {
@@ -41,4 +48,21 @@ public class EmpServiceimpl implements EmpService {
         //3. 封装结果
         return new PageResult(p.getTotal(), p.getResult());
     }
+
+    @Override
+    public void save(Emp emp) {
+        //1.保存员工信息
+        emp.setCreateTime(LocalDateTime.now());
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.insert(emp);
+        //2.保存员工工作经历信息
+        List<EmpExpr> empExprList = emp.getEmpExprList();
+        if(!CollectionUtils.isEmpty(empExprList)){
+            //遍历集合，将主键id赋值给工作经历
+            empExprList.forEach(empExpr -> empExpr.setEmpId(emp.getId()));
+           empExprMapper.insertBatch(empExprList);
+        }
+    }
+
+
 }

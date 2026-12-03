@@ -5,6 +5,7 @@ import com.yu.pojo.EmpQueryParam;
 import com.yu.pojo.PageResult;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public interface EmpService {
 
@@ -14,4 +15,9 @@ public interface EmpService {
     * pageSize: 每页查询数
     * */
     PageResult<Emp> page(EmpQueryParam empQueryParam);
+
+    /*
+    * 添加员工
+    * */
+     void save(Emp emp);
 }

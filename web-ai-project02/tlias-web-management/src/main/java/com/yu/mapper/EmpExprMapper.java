@@ -1,6 +1,10 @@
 package com.yu.mapper;
 
+import com.yu.pojo.EmpExpr;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
 
 
 /*
@@ -8,4 +12,10 @@ import org.apache.ibatis.annotations.Mapper;
 * */
 @Mapper
 public interface EmpExprMapper {
+
+    /*
+    * 批量添加员工经历信息
+    * */
+    //@Insert("insert into emp_expr(emp_id, begin, end, company, job) VALUES(#{empId}, #{begin}, #{end}, #{company}, #{job})")
+    void insertBatch(List<EmpExpr> empExprList);
 }
