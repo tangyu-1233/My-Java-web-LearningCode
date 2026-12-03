@@ -11,6 +11,7 @@ import com.yu.pojo.PageResult;
 import com.yu.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
@@ -49,6 +50,7 @@ public class EmpServiceimpl implements EmpService {
         return new PageResult(p.getTotal(), p.getResult());
     }
 
+    @Transactional(rollbackFor = {Exception.class})//声明式事务管理
     @Override
     public void save(Emp emp) {
         //1.保存员工信息
