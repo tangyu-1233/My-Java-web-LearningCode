@@ -1,6 +1,7 @@
 package com.yu.mapper;
 
 import com.yu.pojo.Emp;
+import com.yu.pojo.EmpQueryParam;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -33,6 +34,6 @@ public interface EmpMapper {
      * 查询所有的员工及其对应的部门名称
      */
     //@Select("select e.*, d.name deptName from emp e left join dept d on e.dept_id = d.id order by update_time desc")
-    public List<Emp> list(String name, Integer gender, LocalDate begin, LocalDate end);
+    public List<Emp> list(EmpQueryParam empQueryParam);
 
 }

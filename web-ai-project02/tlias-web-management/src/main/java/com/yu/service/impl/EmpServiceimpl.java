@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.yu.mapper.EmpMapper;
 import com.yu.pojo.Emp;
+import com.yu.pojo.EmpQueryParam;
 import com.yu.pojo.PageResult;
 import com.yu.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +20,7 @@ public class EmpServiceimpl implements EmpService {
     private EmpMapper empMapper;
 
     @Override
-    public PageResult<Emp> page(Integer page, Integer pageSize, String name, Integer gender, LocalDate begin, LocalDate end) {
+    public PageResult<Emp> page(EmpQueryParam empQueryParam) {
        /* 1.调用Mapper接口，查询总记录数
         Long count = empMapper.count();
         //2.调用Mapper接口，查询当前页数据
@@ -31,10 +32,10 @@ public class EmpServiceimpl implements EmpService {
         */
 
         //1. 设置分页参数
-        PageHelper.startPage(page, pageSize);
+        PageHelper.startPage(empQueryParam.getPage(), empQueryParam.getPageSize());
 
         //2. 执行查询
-        List<Emp> empList = empMapper.list(name, gender, begin, end);
+        List<Emp> empList = empMapper.list(empQueryParam);
         Page<Emp> p = (Page<Emp>) empList;
 
         //3. 封装结果
