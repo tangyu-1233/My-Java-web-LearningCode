@@ -67,4 +67,10 @@ public interface EmpMapper {
     * 统计各个性别人数
     * */
     public List<Map<String , Object>> countEmpGenderData();
+
+    /**
+     * 查询所有员工信息
+     */
+    @Select("select * from emp")
+    List<Emp> findAll();
 }

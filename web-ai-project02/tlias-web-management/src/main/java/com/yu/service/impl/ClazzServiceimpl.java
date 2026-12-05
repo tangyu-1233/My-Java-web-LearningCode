@@ -1,0 +1,44 @@
+package com.yu.service.impl;
+
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.yu.mapper.ClazzMapper;
+import com.yu.pojo.Clazz;
+import com.yu.pojo.ClazzQueryParam;
+import com.yu.pojo.PageResult;
+import com.yu.service.ClazzService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+public class ClazzServiceimpl implements ClazzService {
+
+    @Autowired
+    private ClazzMapper clazzMapper;
+    @Override
+    public PageResult<Clazz> page(ClazzQueryParam clazzQueryParam) {
+        //设置分页参数
+        PageHelper.startPage(clazzQueryParam.getPage(), clazzQueryParam.getPageSize());
+
+        //执行查询
+        List<Clazz> clazzList = clazzMapper.list(clazzQueryParam);
+        Page<Clazz> p = (Page<Clazz>)clazzList;
+
+        //计算班级状态
+        LocalDate now = LocalDate.now();
+        p.getResult().forEach(clazz -> {
+            if(clazz.getEndDate() != null && clazz.getEndDate().isBefore(now) ){
+                clazz.setStatus("已结课");
+            }else if(clazz.getBeginDate() != null && clazz.getBeginDate().isAfter(now) ){
+                clazz.setStatus("未开班");
+            }else{
+                clazz.setStatus("在读中");
+            }
+        });
+
+        return new PageResult<>(p.getTotal(), p.getResult());
+    }
+}

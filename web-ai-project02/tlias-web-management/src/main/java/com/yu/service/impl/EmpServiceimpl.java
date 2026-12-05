@@ -100,5 +100,10 @@ public class EmpServiceimpl implements EmpService {
         }
     }
 
+    @Override
+    public List<Emp> findAll() {
+        return empMapper.findAll();
+    }
+
 
 }

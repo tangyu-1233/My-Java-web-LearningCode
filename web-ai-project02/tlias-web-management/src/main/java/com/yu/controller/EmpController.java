@@ -24,7 +24,7 @@ public class EmpController {
     private EmpService empService;
 
     /*
-    * 查询所有员工
+    * 分页查询所有员工
     * */
     @GetMapping
     public Result page(EmpQueryParam empQueryParam){//每页大小默认值为10
@@ -71,5 +71,16 @@ public class EmpController {
         log.info("修改员工：{}", emp);
         empService.update(emp);
         return Result.success();
+    }
+
+    /*
+    * 查询所有员工
+    * */
+    @GetMapping("/list")
+    public Result findAll(){
+        log.info("查询所有员工");
+        List<Emp> empList = empService.findAll();
+        return Result.success(empList);
+
     }
 }
