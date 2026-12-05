@@ -73,4 +73,9 @@ public class ClazzServiceimpl implements ClazzService {
         clazz.setUpdateTime(LocalDateTime.now());
         clazzMapper.update(clazz);
     }
+
+    @Override
+    public List<Clazz> findAll() {
+        return clazzMapper.findAll();
+    }
 }

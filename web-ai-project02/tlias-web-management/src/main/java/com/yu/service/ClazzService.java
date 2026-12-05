@@ -5,6 +5,8 @@ import com.yu.pojo.Clazz;
 import com.yu.pojo.ClazzQueryParam;
 import com.yu.pojo.PageResult;
 
+import java.util.List;
+
 public interface ClazzService {
 
     /*
@@ -35,4 +37,9 @@ public interface ClazzService {
     * 修改班级
     * */
     void update(Clazz clazz);
+
+    /*
+    * 查询所有班级
+    * */
+    List<Clazz> findAll();
 }

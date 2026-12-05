@@ -45,4 +45,10 @@ public interface ClazzMapper {
      * 更新班级
      */
     void update(Clazz clazz);
+
+    /**
+     * 查询所有班级
+     */
+    @Select("select * from clazz")
+    List<Clazz> findAll();
 }
