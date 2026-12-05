@@ -45,4 +45,9 @@ public interface EmpMapper {
     @Insert("insert into emp(username, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time) " +
             "VALUES(#{username}, #{name}, #{gender}, #{phone}, #{job}, #{salary}, #{image}, #{entryDate}, #{deptId}, #{createTime}, #{updateTime}) ")
     public int insert(Emp emp);
+
+    /*
+    * 根据id批量删除员工基本信息
+    * */
+    public void deleteByIds(List<Integer> ids);
 }

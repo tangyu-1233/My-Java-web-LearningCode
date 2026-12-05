@@ -20,4 +20,10 @@ public interface EmpService {
     * 添加员工
     * */
      void save(Emp emp);
+
+
+     /*
+     * 删除员工
+     * */
+    void delete(List<Integer> ids);
 }
