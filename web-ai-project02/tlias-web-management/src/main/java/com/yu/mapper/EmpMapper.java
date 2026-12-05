@@ -50,4 +50,14 @@ public interface EmpMapper {
     * 根据id批量删除员工基本信息
     * */
     public void deleteByIds(List<Integer> ids);
+
+    /**
+     * 根据id查询员工信息
+     */
+    Emp getById(Integer id);
+
+    /**
+     * 根据id更新员工信息
+     */
+    void updateById(Emp emp);
 }

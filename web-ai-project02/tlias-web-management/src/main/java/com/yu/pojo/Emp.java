@@ -26,5 +26,5 @@ public class Emp {
     private String deptName; //部门名称
 
     //封装员工工作经历信息
-    private List<EmpExpr> empExprList;
+    private List<EmpExpr> exprList;
 }

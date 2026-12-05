@@ -47,7 +47,7 @@ public class DeptController {
      * 添加部门数据
      * */
     @PostMapping
-    public Result add(@RequestBody Dept dept) {
+    public Result add(@RequestBody Dept dept) {//RequestBody:将请求体中的json数据转换为java对象
         //System.out.println("添加部门：" + dept);
         log.info("添加部门:{}", dept);
         deptService.add(dept);
@@ -58,7 +58,7 @@ public class DeptController {
      * 根据id查询某个部门数据
      * */
     @GetMapping("/{id}")
-    public Result getInfo(@PathVariable Integer id) {
+    public Result getInfo(@PathVariable Integer id) {//PathVariable:将路径中的id绑定到参数上
         //System.out.println("根据id查询部门：" + id);
         log.info("根据id查询部门:{}", id);
         Dept dept = deptService.getById(id);

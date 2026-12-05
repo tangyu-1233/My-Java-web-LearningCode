@@ -22,12 +22,20 @@ import java.util.List;
 public class EmpController {
     @Autowired
     private EmpService empService;
+
+    /*
+    * 查询所有员工
+    * */
     @GetMapping
     public Result page(EmpQueryParam empQueryParam){//每页大小默认值为10
         log.info("查询部门：{}", empQueryParam);
         PageResult<Emp> pageResult = empService.page(empQueryParam);
         return Result.success(pageResult);
     }
+
+    /*
+    * 添加员工
+    * */
     @PostMapping
     public Result save(@RequestBody Emp emp){
         log.info("保存员工：{}", emp);
@@ -42,6 +50,26 @@ public class EmpController {
     public Result delete(@RequestParam List<Integer> ids){
         log.info("删除员工：{}", ids);
         empService.delete(ids);
+        return Result.success();
+    }
+
+    /*
+    * 根据id查询员工
+    * */
+    @GetMapping("/{id}")
+    public Result getInfo(@PathVariable Integer id){//PathVariable:将路径中的id绑定到参数上
+        log.info("根据id查询员工:{}", id);
+        Emp emp = empService.getInfo(id);
+        return Result.success(emp);
+    }
+
+    /*
+    * 修改员工
+    * */
+    @PutMapping
+    public Result update(@RequestBody Emp emp){
+        log.info("修改员工：{}", emp);
+        empService.update(emp);
         return Result.success();
     }
 }

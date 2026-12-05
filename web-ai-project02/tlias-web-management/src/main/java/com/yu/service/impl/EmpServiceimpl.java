@@ -16,6 +16,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -58,11 +59,11 @@ public class EmpServiceimpl implements EmpService {
         emp.setUpdateTime(LocalDateTime.now());
         empMapper.insert(emp);
         //2.保存员工工作经历信息
-        List<EmpExpr> empExprList = emp.getEmpExprList();
-        if(!CollectionUtils.isEmpty(empExprList)){
+        List<EmpExpr> exprList = emp.getExprList();
+        if(!CollectionUtils.isEmpty(exprList)){
             //遍历集合，将主键id赋值给工作经历
-            empExprList.forEach(empExpr -> empExpr.setEmpId(emp.getId()));
-           empExprMapper.insertBatch(empExprList);
+            exprList.forEach(empExpr -> empExpr.setEmpId(emp.getId()));
+            empExprMapper.insertBatch(exprList);
         }
     }
 
@@ -73,6 +74,30 @@ public class EmpServiceimpl implements EmpService {
         empMapper.deleteByIds(ids);
         //2.删除员工工作经历信息
         empExprMapper.deleteByEmpIds(ids);
+    }
+
+    @Override
+    public Emp getInfo(Integer id) {
+        return empMapper.getById(id);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public void update(Emp emp) {
+        //1.更新员工信息
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.updateById(emp);
+        //2.更新员工工作经历信息
+        //2.1 删除员工工作经历信息
+        empExprMapper.deleteByEmpIds(Arrays.asList(emp.getId()));
+
+        //2.2 添加员工工作经历信息
+        Integer empId = emp.getId();
+        List<EmpExpr> exprList = emp.getExprList();
+        if(!CollectionUtils.isEmpty(exprList)){
+            exprList.forEach(empExpr -> empExpr.setEmpId(empId));
+            empExprMapper.insertBatch(exprList);
+        }
     }
 
 
