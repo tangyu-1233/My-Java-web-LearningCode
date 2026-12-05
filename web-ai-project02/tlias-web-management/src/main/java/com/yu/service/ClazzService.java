@@ -25,4 +25,14 @@ public interface ClazzService {
     * 新增班级
     * */
     void add(Clazz clazz);
+
+    /*
+    * 根据id查询班级
+    * */
+    Clazz getById(Integer id);
+
+    /*
+    * 修改班级
+    * */
+    void update(Clazz clazz);
 }

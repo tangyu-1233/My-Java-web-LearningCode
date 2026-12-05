@@ -21,6 +21,12 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler
+    public Result handleRuntimeException(RuntimeException e){
+        log.error("业务异常：{}", e.getMessage());
+        return Result.error(e.getMessage());
+    }
+
+    @ExceptionHandler
     public Result handleDuplicateKeyException(DuplicateKeyException e) {
         log.error("程序出错了",e);
         String message = e.getMessage();
