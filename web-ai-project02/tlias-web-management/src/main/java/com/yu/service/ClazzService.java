@@ -11,4 +11,18 @@ public interface ClazzService {
     * 分页查询班级
     * */
     PageResult<Clazz> page(ClazzQueryParam clazzQueryParam);
+
+    /*
+    * 新增班级
+    * */
+
+    /*
+    * 根据id删除班级
+    * */
+    void delete(Integer id);
+
+    /*
+    * 新增班级
+    * */
+    void add(Clazz clazz);
 }

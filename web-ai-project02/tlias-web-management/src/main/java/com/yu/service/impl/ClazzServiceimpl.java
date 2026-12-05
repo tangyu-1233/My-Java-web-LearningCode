@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -40,5 +41,18 @@ public class ClazzServiceimpl implements ClazzService {
         });
 
         return new PageResult<>(p.getTotal(), p.getResult());
+    }
+
+    @Override
+    public void delete(Integer id) {
+        clazzMapper.delete(id);
+    }
+
+    @Override
+    public void add(Clazz clazz) {
+        //补全创建时间和更新时间
+        clazz.setCreateTime(LocalDateTime.now());
+        clazz.setUpdateTime(LocalDateTime.now());
+        clazzMapper.add(clazz);
     }
 }
