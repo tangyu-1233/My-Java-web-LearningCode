@@ -2,14 +2,11 @@ package com.yu.mapper;
 
 import com.yu.pojo.Emp;
 import com.yu.pojo.EmpQueryParam;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Options;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.time.LocalDate;
 import java.util.List;
-
+import java.util.Map;
 
 /*
  * 员工信息
@@ -60,4 +57,14 @@ public interface EmpMapper {
      * 根据id更新员工信息
      */
     void updateById(Emp emp);
+
+    /*
+    * 统计员工信息
+    * */
+    public List<Map<String , Object>> countEmpJobData();
+
+    /*
+    * 统计各个性别人数
+    * */
+    public List<Map<String , Object>> countEmpGenderData();
 }
