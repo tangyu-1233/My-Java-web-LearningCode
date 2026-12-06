@@ -36,4 +36,34 @@ public class StudentController {
         studentService.add(student);
         return Result.success();
     }
+
+    /*
+    * 根据id查询学员信息
+    * */
+    @GetMapping("/{id}")
+    public Result getById(@PathVariable Integer id){
+        log.info("根据id查询学员信息: {}", id);
+        Student student = studentService.getById(id);
+        return Result.success(student);
+    }
+
+    /*
+    * 修改学生信息
+    * */
+    @PutMapping
+    public Result update(@RequestBody Student student){
+        log.info("修改学生信息: {}", student);
+        studentService.update(student);
+        return Result.success();
+    }
+
+    /*
+    * 删除学生信息
+    * */
+    @DeleteMapping("/{id}")
+    public Result delete(@PathVariable Integer id){
+        log.info("删除学生信息: {}", id);
+        studentService.delete(id);
+        return Result.success();
+    }
 }

@@ -39,4 +39,23 @@ public class StudentServiceimpl implements StudentService {
         //执行添加
         studentMapper.insert(student);
     }
+
+    @Override
+    public Student getById(Integer id) {
+        return studentMapper.getById(id);
+    }
+
+    @Override
+    public void update(Student student) {
+        //时间处理
+        student.setUpdateTime(LocalDateTime.now());
+        studentMapper.update(student);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        studentMapper.delete(id);
+    }
+
+
 }

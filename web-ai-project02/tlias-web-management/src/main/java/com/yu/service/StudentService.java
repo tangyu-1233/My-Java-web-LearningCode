@@ -15,4 +15,19 @@ public interface StudentService {
     * 添加学生
     * */
     void add(Student student);
+
+    /*
+    * 根据id查询学生信息
+    * */
+    Student getById(Integer id);
+
+    /*
+    * 修改学生信息
+    * */
+    void update(Student student);
+
+    /*
+    * 删除学生信息
+    * */
+    void delete(Integer id);
 }
