@@ -10,6 +10,7 @@ import com.yu.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -28,5 +29,14 @@ public class StudentServiceimpl implements StudentService {
 
         //封装结果
         return new PageResult<>(p.getTotal(), p.getResult());
+    }
+
+    @Override
+    public void add(Student student) {
+        //时间处理
+        student.setCreateTime(LocalDateTime.now());
+        student.setUpdateTime(LocalDateTime.now());
+        //执行添加
+        studentMapper.insert(student);
     }
 }

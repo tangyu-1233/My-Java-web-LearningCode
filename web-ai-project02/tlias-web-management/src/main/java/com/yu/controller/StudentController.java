@@ -7,9 +7,7 @@ import com.yu.pojo.StudentQueryParam;
 import com.yu.service.StudentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RequestMapping("/students")
@@ -27,5 +25,15 @@ public class StudentController {
         log.info("分页查询学生信息: {}", studentQueryParam);
         PageResult<Student> pageResult = studentService.page(studentQueryParam);
         return Result.success(pageResult);
+    }
+
+    /*
+    * 添加学员
+    * */
+    @PostMapping
+    public Result add(@RequestBody Student student){
+        log.info("添加学员: {}", student);
+        studentService.add(student);
+        return Result.success();
     }
 }
