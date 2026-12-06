@@ -74,4 +74,9 @@ public interface EmpMapper {
     @Select("select * from emp")
     List<Emp> findAll();
 
+    /**
+     * 根据用户名和密码登录
+     */
+    @Select("select id,name,username from emp where username = #{username} and password = #{password}")
+    Emp getByUsernameAndPassword(Emp emp);
 }

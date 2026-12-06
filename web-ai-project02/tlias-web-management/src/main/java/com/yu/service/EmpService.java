@@ -2,6 +2,7 @@ package com.yu.service;
 
 import com.yu.pojo.Emp;
 import com.yu.pojo.EmpQueryParam;
+import com.yu.pojo.LoginInfo;
 import com.yu.pojo.PageResult;
 
 import java.time.LocalDate;
@@ -42,4 +43,9 @@ public interface EmpService {
     * 查询所有员工
     * */
     List<Emp> findAll();
+
+    /*
+    * 员工登录
+    * */
+    LoginInfo login(Emp emp);
 }

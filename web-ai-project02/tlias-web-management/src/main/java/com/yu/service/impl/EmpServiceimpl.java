@@ -4,10 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.yu.mapper.EmpExprMapper;
 import com.yu.mapper.EmpMapper;
-import com.yu.pojo.Emp;
-import com.yu.pojo.EmpExpr;
-import com.yu.pojo.EmpQueryParam;
-import com.yu.pojo.PageResult;
+import com.yu.pojo.*;
 import com.yu.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -103,6 +100,17 @@ public class EmpServiceimpl implements EmpService {
     @Override
     public List<Emp> findAll() {
         return empMapper.findAll();
+    }
+
+    @Override
+    public LoginInfo login(Emp emp) {
+        Emp e = empMapper.getByUsernameAndPassword(emp);
+
+        if(e != null){
+            return new LoginInfo(e.getId(), e.getUsername(), e.getName(), "");
+        }
+
+        return null;
     }
 
 
