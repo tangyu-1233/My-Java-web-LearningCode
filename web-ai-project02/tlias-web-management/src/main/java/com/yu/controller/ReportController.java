@@ -1,5 +1,6 @@
 package com.yu.controller;
 
+import com.yu.pojo.ClazzCountOption;
 import com.yu.pojo.JobOption;
 import com.yu.pojo.Result;
 import com.yu.service.ReportService;
@@ -37,4 +38,23 @@ public class ReportController {
         List<Map<String, Object>> genderData = reportService.getEmpGenderData();
         return Result.success(genderData);
     }
+
+    /*
+    * 统计学员学历
+    * */
+    @GetMapping("/studentDegreeData")
+    public Result getStudentDegreeData(){
+        List<Map<String, Object>> degreeData = reportService.getStudentDegreeData();
+        return Result.success(degreeData);
+    }
+
+    /*
+    * 统计班级人数
+    * */
+    @GetMapping("/studentCountData")
+    public Result getStudentCountData(){
+        ClazzCountOption studentCountData = reportService.getStudentCountData();
+        return Result.success(studentCountData);
+    }
+
 }

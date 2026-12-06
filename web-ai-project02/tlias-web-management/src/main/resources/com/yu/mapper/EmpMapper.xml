@@ -101,17 +101,18 @@
                       when 5 then '咨询师'
                       else '其他' end)  pos,
             count(*) total
-        from emp group by job
+        from emp
+        group by pos
         order by total
     </select>
 
         <!-- 统计员工性别人数 -->
     <select id="countEmpGenderData" resultType="java.util.Map">
-        select
-            if (gender = 1, '男性员工', '女性员工') name,
-            count(*) value
+        select if (gender = 1, '男性员工', '女性员工') name,
+               count(*) value
         from emp
-        group by gender
+        group by if (gender = 1, '男性员工', '女性员工')
     </select>
+
 </mapper>
 

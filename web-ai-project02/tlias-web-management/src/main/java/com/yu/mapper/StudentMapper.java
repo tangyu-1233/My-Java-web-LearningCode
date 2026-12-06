@@ -5,6 +5,7 @@ import com.yu.pojo.StudentQueryParam;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface StudentMapper {
@@ -40,4 +41,14 @@ public interface StudentMapper {
     @Update("update student set violation_count = #{violationCount}, violation_score = #{violationScore}, " +
             "update_time = #{updateTime} where id = #{id}")
     void violation(Student stu);
+
+    /*
+    * 统计学生学历
+    * */
+    List<Map<String, Object>> countStudentDegreeData();
+
+    /*
+    * 统计学生人数
+    * */
+    List<Map<String, Object>> countStudentCountData();
 }
