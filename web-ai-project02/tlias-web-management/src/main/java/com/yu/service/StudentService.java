@@ -30,4 +30,9 @@ public interface StudentService {
     * 删除学生信息
     * */
     void delete(Integer id);
+
+    /*
+    * 违纪处理
+    * */
+    void violation(Integer id, Integer score);
 }

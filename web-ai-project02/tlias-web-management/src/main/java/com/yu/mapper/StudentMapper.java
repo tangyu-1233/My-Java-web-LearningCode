@@ -2,10 +2,7 @@ package com.yu.mapper;
 
 import com.yu.pojo.Student;
 import com.yu.pojo.StudentQueryParam;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -36,4 +33,11 @@ public interface StudentMapper {
     * */
     @Delete("DELETE FROM student WHERE id = #{id}")
     void delete(Integer id);
+
+    /*
+    * 违纪处理
+    * */
+    @Update("update student set violation_count = #{violationCount}, violation_score = #{violationScore}, " +
+            "update_time = #{updateTime} where id = #{id}")
+    void violation(Student stu);
 }

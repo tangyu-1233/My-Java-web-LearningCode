@@ -66,4 +66,14 @@ public class StudentController {
         studentService.delete(id);
         return Result.success();
     }
+
+    /*
+    * 违纪处理
+    * */
+    @PutMapping("/violation/{id}/{score}")
+    public Result violation(@PathVariable Integer id, @PathVariable Integer score){
+        log.info("违纪处理: {}", id);
+        studentService.violation(id, score);
+        return Result.success();
+    }
 }
