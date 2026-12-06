@@ -19,8 +19,14 @@ public class DeptServiceimpl implements DeptService {
         return deptMapper.findAll();
     }
 
+
     @Override
     public void deleteById(Integer id) {
+        //获取部门人数
+        Integer count = deptMapper.getCountById(id);
+        if (count > 0) {
+            throw new RuntimeException("部门下有员工，不能删除");
+        }
         deptMapper.deleteById(id);
     }
 
