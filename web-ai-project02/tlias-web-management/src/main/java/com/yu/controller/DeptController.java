@@ -1,6 +1,7 @@
 package com.yu.controller;
 
 
+import com.yu.anno.LogOperation;
 import com.yu.pojo.Dept;
 import com.yu.pojo.Result;
 import com.yu.service.DeptService;
@@ -35,6 +36,7 @@ public class DeptController {
     /*
      * 根据id删除某个部门数据
      * */
+    @LogOperation
     @DeleteMapping
     public Result delete(Integer id) {
         //System.out.println("根据id删除部门：" + id);
@@ -46,6 +48,7 @@ public class DeptController {
     /*
      * 添加部门数据
      * */
+    @LogOperation
     @PostMapping
     public Result add(@RequestBody Dept dept) {//RequestBody:将请求体中的json数据转换为java对象
         //System.out.println("添加部门：" + dept);
@@ -68,6 +71,7 @@ public class DeptController {
     /*
      * 修改部门数据
      * */
+    @LogOperation
     @PutMapping
     public Result update(@RequestBody Dept dept) {
         //System.out.println("修改部门：" + dept);

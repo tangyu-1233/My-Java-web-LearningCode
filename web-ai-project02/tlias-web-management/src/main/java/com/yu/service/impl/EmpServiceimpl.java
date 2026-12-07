@@ -6,6 +6,7 @@ import com.yu.mapper.EmpExprMapper;
 import com.yu.mapper.EmpMapper;
 import com.yu.pojo.*;
 import com.yu.service.EmpService;
+import com.yu.utils.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,7 +15,9 @@ import org.springframework.util.CollectionUtils;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -107,7 +110,13 @@ public class EmpServiceimpl implements EmpService {
         Emp e = empMapper.getByUsernameAndPassword(emp);
 
         if(e != null){
-            return new LoginInfo(e.getId(), e.getUsername(), e.getName(), "");
+            //生成jwt令牌
+            Map<String,Object> datamap = new HashMap<>();
+            datamap.put("id", e.getId());
+            datamap.put("username", e.getUsername());
+
+            String jwt = JwtUtils.generateJwt(datamap);
+            return new LoginInfo(e.getId(), e.getUsername(), e.getName(), jwt);
         }
 
         return null;
