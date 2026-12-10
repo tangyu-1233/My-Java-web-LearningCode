@@ -1,4 +1,7 @@
 spring:
+  # 本地私有配置（application-local.yml 已被 .gitignore 忽略）
+  config:
+    import: optional:classpath:application-local.yml
   application:
     name: tlias-web-management
   # 文件上传大小限制
@@ -9,9 +12,10 @@ spring:
   #mysql连接配置
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/tlias
-    username: root
-    password: 200607066033Ty
+    # 优先读环境变量；本地开发在 application-local.yml 里覆盖
+    url: ${DB_URL:jdbc:mysql://localhost:3306/tlias}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
 mybatis:
   # 指定 Mapper XML 映射文件的扫描路径
   mapper-locations: classpath*:com/yu/mapper/*.xml

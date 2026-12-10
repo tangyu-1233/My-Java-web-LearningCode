@@ -24,3 +24,7 @@ dist/
 # 注意：以下只忽略特定的第三方库文件，你自己手写的业务 JS 不受影响
 **/src/main/resources/static/js/vue.esm-browser.js
 **/src/main/resources/static/js/axios.min.js
+
+# ===== 本地敏感配置（真实密码，不提交）=====
+**/application-local.yml
+**/application-local.yaml
