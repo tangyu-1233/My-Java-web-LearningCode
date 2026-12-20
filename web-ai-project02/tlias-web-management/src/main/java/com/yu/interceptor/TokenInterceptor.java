@@ -9,6 +9,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
 
+/**
+ * 拦截器
+ */
 @Slf4j
 @Component
 public class TokenInterceptor implements HandlerInterceptor {

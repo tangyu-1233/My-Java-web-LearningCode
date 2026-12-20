@@ -41,8 +41,8 @@ public class UploadController {
     @PostMapping("/upload")
     public Result upload(MultipartFile file) throws Exception {
         log.info("前端传递过来的文件:{}", file.getOriginalFilename());
-        //将文件交给OSS存储管理
         String URL = aliyunOSSOperator.upload(file.getBytes(), file.getOriginalFilename());
+        //将文件交给OSS存储管理.getOriginalFilename());
         log.info("上传文件的URL:{}", URL);
 
         return Result.success(URL);
